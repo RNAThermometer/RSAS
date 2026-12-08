@@ -83,6 +83,16 @@ Predict structures that include pseudoknots, the crossing base pairs that ordina
 
 Turn the hairpins of one or more quality tiers into a PowerPoint. For each hairpin it folds the full-length sequence, the hairpin alone, or both, at one to five temperatures, and draws the MFE structure the way the RNAfold webserver does (naview layout, nucleotides colored by base-pair probability), with the sequence, MFE and dot-bracket beside it. Folding and drawing are local, with ViennaRNA (`RNAfold -p -d2 --noLP`, the webserver's defaults), so no internet connection or browser is needed. Every slide is re-read and checked before the deck is saved, and each fold is cross-checked against the RSAS sheet. See [RNAfold Deck](docs/features/rnafold-deck.md).
 
+### Reviewing BTAT results in the app
+
+After an analysis finishes, open **Results**. The three tabs are useful for reviewing small datasets and taking a first look at promising candidates from a larger screen.
+
+- **Full Log** — Start here to find the top candidates. The log lists their names, scores, and tiers, along with the folding temperatures and other settings used for the run.
+- **Results Table** — Look up a candidate by name to inspect its calculated features, including hairpin folding energy, base-pair composition, and ribosome binding site (RBS) pairing. The range checks show which values fell within your selected ranges. A score such as `5/6` means the candidate met five of the six criteria in the active scoring profile.
+- **Structure Preview** — Inspect the extracted hairpin sequence and the predicted hairpin and full-length RNA structures in dot-bracket notation. For annotated structure diagrams, use **RNAfold Deck**.
+
+The app presents results one sequence at a time. To compare candidates side by side, use the [Excel or CSV output](#output-and-export). Candidates appear in rows and measurements in columns, so you can, for example, filter by tier and compare how RBS pairing changes across temperatures for the candidates you selected.
+
 ### Output and export
 
 - CSV containing only the columns you've enabled in the Output Columns dialog.
